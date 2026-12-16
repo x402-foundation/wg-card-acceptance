@@ -1,0 +1,824 @@
+{
+  "warning": "TEST KEYS ONLY. NEVER USE THESE KEYS OR CARD NUMBERS IN PRODUCTION.",
+  "schemaVersion": "1.0",
+  "spec": {
+    "document": "specs/schemes/auth-capture/scheme_auth_capture_card.md",
+    "version": "0.4.0",
+    "commit": "2d828f12cd71854ffd7f5619ab2351712039f294"
+  },
+  "description": "Test vectors for the x402 card auth-capture encrypted-card method (JWE compact, A256GCM).",
+  "notes": [
+    "All card numbers, cryptograms, CVVs, 3DS values and merchant ids are fake test data.",
+    "Plaintext serialization: JSON, no whitespace, member order as shown in expectedPlaintext.",
+    "requirementsHash = base64url(SHA-256(RFC 8785 JCS(paymentRequirements))), no padding.",
+    "evaluationTime is the verifier's 'now' (Unix seconds). Use it instead of the system clock.",
+    "keys contain PRIVATE parameters so verifiers can decrypt. A real facilitator JWK Set never publishes them.",
+    "The facilitator key set contains exactly these two kids. test-unknown-key-2026-12 is deliberately absent."
+  ],
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "enc",
+      "alg": "RSA-OAEP-256",
+      "kid": "test-rsa-oaep-256-2026-12",
+      "n": "zGLHf-MwKzGk_3Bp9ky2ramOLDnS41k4MKLoF7KJrnl39aKpgKwcrkkFQn_FDB3KOvLwF-ziPuJIhGysxIx0QHY_h6trKzZrrQEGN5boAyCLKHquwhFZoGJPH-tBB6mFnh0ZJpF-jzbiGVg1la2wCPvx0Z2gpJ223jXxhGGMaWkJoS4PCeesKFwjRcSXzYq9HqohiDhr7c_lerHo0jwfmrfbDMRVdE-h8WpEuLdC6RkaLiV4O5Ykzdp2dl2-QUQnoydhmD1aU91wVuITm_j65gMIZWd9WA8xHE2mEu28z5xfNkWqWxAlrlGU48gUBc8zSxcmKlVAAY6KqMndZvOikw",
+      "e": "AQAB",
+      "d": "En670-BQqw_2gOEAzbd6bnOh-HGRGl6n_Yq4WvCekenPB6zdDtZEUCcucSqTv7lwY-44-MlIXe1nJ4iYB784A99Pd2z1KTdm_gRSNjSTMTlALn0PlGMyi5dp1pcYzuMxwrGaZYmT_My4IBgB3VYW0HFQHCpZ75uQAUK7ZMHZDW64t8VPlZ9iuBX_w8bKH-jxePFwOgRSmoM0Jo92y8PkD00mlTz1aibi1KWNEcxg0CK3oS9MYZ_xUb5Du4TZARPrU_NIH2XP_5PXEiiH9FITqtH3UC1F20d6Usc-LVo2zTqf1vSxcbLILSztXzwPLz78gRhfaOYqFz1B2R-6Ky0QoQ",
+      "p": "_4V9y-ae2mSsmclHvx-JbUUk7pgT0csUXhESOgZgPXbKUoXD8ffXg8j4hRVK_kWFtZbQCu39JLMcVcZ0L_noFGG_DTToujK25kms0m0BhW9Ttm55ltIrlU2PWQY45Qk6A4UGCh5Hp86iNEwZMlEyltpemVBCExU2y8RuNdgekzM",
+      "q": "zMTFa5D45zKoZkAYW8-8qQ78cInxmHANaLs0LrB2KyuJpo34nK1iur5jjxqbvyU5vvF4Ba9QIzDiMcpeuxFA5-ZzWwcmosn7fuSgf1QLo8kxM_UiWLfclvC2clHoRPIojhYFDZVUcYep6ihhfL8-tndftoR-ZuZ1AkfEg-2SsyE",
+      "dp": "seIEyUYroG4lmon9YJhb264fH9rPMWXnL_VCcxKtPRzNjNWCq5iWeDAYks1X_9v2UYxEGNfFOx9VwoD9sciQQGAr2M3UlotnuLnhjjxEqtfttzsBenWl0bLE8HzcbtYVhQ2-Pp0F1VSMp0uy3syYI1yyLpko5pAGLaT59JIX9vE",
+      "dq": "LRuntcNw4VVqfWPfOdJwZ_mSKKRqoT8F5S1gGGztCyODJjqeKr2TQzoPqoWdC6WCrAp7ex0clTP-kCNZbPInDy7X-JSBsVi3W0O4C3STP9hhS2XT1CFkqaeLOXHLrex-fJZjNJPRz1SoXJnap-VlRkLTxdw4ECjyW7c9liZuq6E",
+      "qi": "_2MJ7DkjmBBR-w6_M9yaNPjzYav4UnK7pxlj6kyZMAyFmXIFlr4P16Et73I9NfIIHQCdhlcG3LgTyD_NUuh8Q7u_m6kDQXO5ANFv9AhvSXvFUSeGQUtEXTuKtuhzUSIveO0AAkCMox8zNqP6Rtih0HhgLZaKV52s870BblGUrGc"
+    },
+    {
+      "kty": "EC",
+      "use": "enc",
+      "alg": "ECDH-ES+A256KW",
+      "kid": "test-ecdh-es-a256kw-2026-12",
+      "crv": "P-256",
+      "x": "pYQSKOsr-qINJAINzHGhRVUJljnAKyRdJ-b6QZWFRbQ",
+      "y": "yeCxx-6hqfFm6xnwaocIj9FktAHbPmNrgwf70VatqEo",
+      "d": "QElaHHnoA065C8iDpHzLZBLz74-4A8oZabD-gLK5VwI"
+    }
+  ],
+  "positiveVectors": [
+    {
+      "id": "valid-rsa-oaep-256-cryptogram",
+      "description": "RSA-OAEP-256 + A256GCM, card:visa, cryptogram proof with eci. exp = evaluationTime + 300 (equals maxTimeoutSeconds, the upper bound). requirementsHash = base64url(SHA-256(JCS(paymentRequirements))).",
+      "specRef": "Section 6.2 L240-L246, L248-L261, L279-L285; Section 7.1 L343-L349",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_rsa_cryptogram_0001",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.O_HT3Oun5bN5ca9zTIutmn_EIIt7VZsJKN-1k1FkY8SZwwj9eq-oL-KudWTk2HRg2Rn1KvxjJqMVEQwWoXQk2zrrNc1mohyHQjzlKMvxehZ7WHIiDvgPFn8XtqEcorFsognqqcSaSKvZTlh2P0LF4pw0azDvGT1r0M6XUcIrMXOd_5xKUcUQEuGy7hieArPG8lgqs9QK9MLPSqAIUxXh1QCvXNGi2KhIfpTOETnuQZHVE0X0WOeypuISgSlDmnm8G_JvEBAAvI5HHple9sibbSQ18PV7yadPBfxDcsiF3TMgt6jRUBPJjOotqdeRihTmDRJGp9DGVF50uU8wVCN3rQ.hAULBfhIm4cTcNTJ.V8Iz8SeaM7DOqXzcacorBrxlPeusHPR5BPOzTckCZaSpm3uXuGGAbPC1dWP8Sw02EQxjdggbEFadaH5ykhwwopNwW1XaYlfvA0P6CHnFcJg6EAYgv8ha1qSMzZAfaTwwNj1SeUA6Uk_egqCH8FBbSK9eJIfzn5rQ3I455gp9hr3fDJEfE4AxYb4G4V4uXyF6zcoPLc3RhzBmQxCEDCMjmQO-cjPLlWtv6v_whwE85somyuA5CE1huRBjsfLzvnKtQoQIGVrbMxPWBtga3bJfRRBFlSdP8n8dfG6WiwcW_qEKPiBiXUCU_KICJ-NKRUy4Slnt9n9FEoUYqU2laKiQwd2_es2mGTE1tubFojq-Natq8n_sUyg.6kYoo9CSVCqudOZEh4ftvg"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXZpc2EtMDAwMQ==",
+        "eci": "05",
+        "paymentId": "pay_test_rsa_cryptogram_0001",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "accept"
+    },
+    {
+      "id": "valid-ecdh-es-a256kw-cvv",
+      "description": "ECDH-ES+A256KW (P-256) + A256GCM, card:mastercard, cvv proof. The protected header carries epk: RFC 7518 Section 4.6.1.1 requires it for ECDH-ES+A256KW, and L246 permits header parameters that the alg value requires. exp = evaluationTime + 180 (maxTimeoutSeconds is 300).",
+      "specRef": "Section 5 L195-L203; Section 6.2 L242-L246, L256, L279-L285",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:mastercard",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-ecdh-es-a256kw-2026-12"
+          ],
+          "proofTypes": [
+            "cvv"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_ecdh_cvv_0000000002",
+        "encryptedCard": "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00iLCJraWQiOiJ0ZXN0LWVjZGgtZXMtYTI1Nmt3LTIwMjYtMTIiLCJlcGsiOnsia3R5IjoiRUMiLCJjcnYiOiJQLTI1NiIsIngiOiJwcm9OQ3pyWC1lM2pjYWpRbVoxLU1wbEh2WTdPMlpTUzExOERBR1dOaXE4IiwieSI6InZnUUFrQV9EMmN6SjNVRngzWlJMdDFnUU1BTW1DZ014THVnTHNpTUswN00ifX0.KDQV9pEDh9BKOwE8zi7fQ6mZ8EV4wHECJTaTYq0A60EU-dgJhshv2A.8WTIJLlXKX_aY5S_.s5B_e6eHdyfE_zz429am-TwsjjQl0nmvz4tTSIpWCkFS5E25EpTb4YlDNX8xaxgaIGdn-AgKids79nftb8AkzKgLLyyjMf5iJNA-5XlK6A0isdupLCbAKjZZoRk2aE1DPxsJQUPveXRahXnh09HsCQThOBcfjvkTY-TxUhbiiZd_oHOhBcL5qY_chRmUwW9-3t9nZdv7Ys00MsDOB_kwMFxdSuECiMwKxK37aT4dcFL_ew0sL_TfmQlnDo7cU1K8CMXCQ3caLooodiuciFt4QtcHaELJQud2hboZLA.XekCyqUVwhHFIloCZzSOXA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "ECDH-ES+A256KW",
+        "enc": "A256GCM",
+        "kid": "test-ecdh-es-a256kw-2026-12",
+        "epk": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "proNCzrX-e3jcajQmZ1-MplHvY7O2ZSS118DAGWNiq8",
+          "y": "vgQAkA_D2czJ3UFx3ZRLt1gQMAMmCgMxLugLsiMK07M"
+        }
+      },
+      "expectedPlaintext": {
+        "pan": "5555555555554444",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cvv",
+        "cvv": "123",
+        "paymentId": "pay_test_ecdh_cvv_0000000002",
+        "requirementsHash": "TcH0bAjho-SeGDZhD14jUiadKtQFPZQWWfxkeAQiHMA",
+        "exp": 1796904180
+      },
+      "expectedOutcome": "accept"
+    },
+    {
+      "id": "valid-rsa-oaep-256-3ds-program-refs",
+      "description": "RSA-OAEP-256 + A256GCM, card:amex, 15-digit pan, cryptogram proof, plus programReferences, threeDS and eci together (all optional plaintext members). proofTypes lists both values; captureDeadline is also present. Top-level eci and threeDS.eci are both set to 05.",
+      "specRef": "Section 4.3 L173-L180; Section 6.2 L250, L255, L257-L258; Section 6.4 L318-L324",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:amex",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram",
+            "cvv"
+          ],
+          "captureDeadline": 1797508800
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_rsa_3ds_program_refs_03",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.Vh24zXc7GNYge6Jdya407KF5LnwQ1m-whn13Cc76k7ucZk4RxrC2bIchPkVJzMepkgouMXa-aSb_WYExYJHscxbLQkXYuV_wGh4Y29DD9Ro8Aih-TmbRzPSR7pER2Re394zgujLSTX93hXMXN4zQh2TGrcyKQNlIoKCtjKaRZEpanEjVpm3pW8SBd9UiWeVTRRBgwNlWaXQQ3YvcYyNABFS_b6WrIT_g7GuRMLvgm0fK7nu7rnESqW07RWbLmuo19KNArFEkRvFKyOOGlUu1zKTQxgNnlTP6D0ZW_D9CTWnIe56cVBL60wekM-PVtnZNZcmyf7c6zvunGOYB4tLhhg.F6ifA0nAArfoZEHL.TD2N6wD1Gt6ZEfvneTlEVl3Gh1hSKTQuVgKGiJODoagyTrLwwhrHpsthUQJclgU8DuAD6Q7zt3xcjUHdab7J9Ljy-L039ttMjQoi06kJK3O3MyQiwp_Lt0Lt5YWgNYZTGAd_JA-l1Qjdbj9kdrTY7xdYgwl_nq2UNnGdnbGphTeF7iuPusMwYefJf4yCp57UkdBGf8iOSvWEnLanPmboTDxMft1iovkURFvfxtHdUEkpa2YVkpOaL_-9F8F_BjeBZo4lV-d9mocjjH71YWcxH3twpCMStGnupfDzwnAcM6SMQgapC8smgfBr5oUIBduPfMGt8TaX8NR7aROSGjDgjp6b5bnYuEV9ndl995DErv9S2ewYMfQgHHTXXNC_mkwbUh3yVV5_66Jj-qt8dgWS9s96YEXToe3nbRP6MxqvasRVieynq4OOhHFhEvymH5JYc7693W_f1toiJ2KSJekZw7I5TBX1irj_C34K2Ji0-JG0xwl-BNO3MIxwZLwqR2L_IZPzJcDDohbKfK7iNqAkzhUrd2VPaSmwxVWN0KEPHFJQ4QJhscthaHBA2t9UIe2syCSSrAw-eg-tXUT7eY0WEvRuI0zD9pIOBalTL5-PBX-Mk-eQlGbcazh4C9iAuCNh1bk30m2KyzBDiTa3pJOhl1GSmVUjyPhqtPkgRTFkbNhSkMOoN32-KK8mxhFvVWBQ8MgHxg_istwHsb-ejWpe_VLzg8XAyNlm_Z8U.8IyhcT6Ed9N66e9KV0cs5Q"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "378282246310005",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLWFtZXgtMDAwMw==",
+        "eci": "05",
+        "programReferences": {
+          "program": "test-network-program",
+          "tokenRequestorId": "TEST0000001",
+          "agentReference": "TEST-AGENT-0001"
+        },
+        "threeDS": {
+          "version": "2.2.0",
+          "authenticationValue": "dGVzdC0zZHMtYXV0aC12YWx1ZQ==",
+          "eci": "05",
+          "dsTransactionId": "00000000-0000-4000-8000-000000000003"
+        },
+        "paymentId": "pay_test_rsa_3ds_program_refs_03",
+        "requirementsHash": "gHs2ZV7g0-4vZMpTw-Mzu-xX8RCpLoHSlDu1NRyJRmQ",
+        "exp": 1796904240
+      },
+      "expectedOutcome": "accept"
+    }
+  ],
+  "negativeVectors": [
+    {
+      "id": "reject-zip-header",
+      "specRef": "Section 6.2 L246; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_01_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiIsInppcCI6IkRFRiJ9.KWT7CLZWio0I7U2omcSnVOSUwv1LGm2it7Ic6N13DxTKfZU-iATxZ0O4ZgKqe7udcD1ut7LgXr3f5ntYXPfZ4FDrj-4YbAi9UnjRPaENr6FoykADFRdNeoHxUYW3T2lo_GHTCovKuNuX2tY2_l067RBFLjUDiBPjSxaD3jeueGiNsFdox4P5MgYj2FzwZHRcf81OMDajwcrN349BNfHVoN7R080UMYTdVEw7HZWC-oBgPYU9-codg5dxvYioFL2_aVaCvZVtUN4inh41tOs90ytN0LtckTr31a-tpfKIW5Jl9DFqd8ePgAAGxWPSWEzP9UNu87ToTXG_rcX_rXpPqw.5NsQNKeZXE2A7-5i.F7Ezpf80_lU0A_LiN7-W-G3oiIZXPMvfSuCR749BQxSV2wRoy7NuWr6Fq1qn0G9Za8R69GWl3R5-sLXmUN6CbvHgPU1ZGWlv13QBxyxbwGsvcDIFo6FvlZQt9fTUWqCWzsvPk0Bgt8jeiiO_v0ZxRvjtbah2iyOvyIJQFCrdtp1OVFIW1XlMfhDRMeQ8OTt5-AQVJWpMVnBQEwUgCeOvLrku5swq98bLp5CE_8GZPjkkuGLmGh2TL7D81rYWAjmWdefAEBhu8boZl1o4HUNr_XA.XpE8EnGYHetGkqNTp1LaCA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12",
+        "zip": "DEF"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wMQ",
+        "eci": "05",
+        "paymentId": "pay_test_reject_01_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Header contains zip=DEF and the plaintext is raw-deflate compressed. The JWE is valid per RFC 7516 and decrypts after inflation, but the header does not conform to Section 6.2. expectedPlaintext is the plaintext after inflation."
+    },
+    {
+      "id": "reject-jku-header",
+      "specRef": "Section 6.2 L246; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_02_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiIsImprdSI6Imh0dHBzOi8vYXR0YWNrZXIuZXhhbXBsZS8ud2VsbC1rbm93bi9qd2tzLmpzb24ifQ.Sf2Kz0GzhdTNEubSbVrSA_G54T6u12D_4PrOki6jLTxE0WThtQ5qjp8Cmmq7NwexBX8axKqQB0bPv904Oo87DyiWaRYpjKxgxT78bae8ilXceUfPh_DOzoQ2oQZN8-ggMkKptiAMkyIjrfD7GWDZTklx_e28sUUpOdFksCfpd_jR_QH1RZfqQtmMM4994eXa0rCjCykvE0iZER7oOF0XGtFF8WiAROpj90ZVhhxrdF6YhPh1SAK8HP2lJJ08h--lvOyMHd6FfvjjN3yEQR8KVGW-hsB565X3MzmSWPWMLhPqvDBGhOcjxdmZ2CSUu1HG7iIdADS91pCn5nGkumdtPQ.zzwxBAX7CIHZ0qEN.qZSqHseEoQ_Bd_Dwbkwj-_gYhGmUyyTpGqOU2rhehYMwBvwct6vzJRO4ENU5nSEUFJ3al9Gv-6vkXUA_wdKb__0vbIbP8aaEa_5RmAGowvSSIgXZfuC4wuXF8t4415-xbjf3gFGE2itaxVq_-vd4Kz7-2TWGVB-_7UPKfe8YiWAdPBohHBztyRH6AOhRBLolghJShZVxJv5SmEP2BLF4G_9KdvIRap3HKUBvIKtlx4iXiSE-s-PX5UufAbfY6IvtvaOnWNT9_WFzUaMx9es1Y4UwJr_cgvbJtZe7UlIaHWBb9uDkAsNAeUFBgV36wLpEL5QVl5G_v3QQWobKAmvKn07U2Uq-G2tjvL-rDA5ZFqmM-ucJyw.cQbanZnugOu0wtrWM5NnzA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12",
+        "jku": "https://attacker.example/.well-known/jwks.json"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wMg",
+        "eci": "05",
+        "paymentId": "pay_test_reject_02_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Header carries jku pointing at an attacker URL. The facilitator must not use header-supplied keys or URLs, so the header does not conform. The JWE itself decrypts with the facilitator key."
+    },
+    {
+      "id": "reject-jwk-header",
+      "specRef": "Section 6.2 L246; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_03_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiIsImp3ayI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IkpzVE1YMFNMMFRHNEM3TlUxc1pjN1ZqQklCM0h6RUZjM3FIYzc2N2JLOHMiLCJ5IjoiZkdoNnd3V2d1aXlmamczY1Bla3dxNHVuTE9kMHpXcUlTUVYtZjNpNWhMMCJ9fQ.jDZOhKQWKK9EZeFB6uYoUMHj2ubt5y9KQmqV6-VI9ac8kVmwFoo_wJom02SpdWzN9_Q0JcfgySL3oERxCd6i2KZE2m4gXzK_Z5aLvUGFo4EUDGOQR19suWz7M10QiuXznhGzPmpGRkHSjSgzAn89cHv-mkMHHQSZ_Q2va6iqkuNfyVls9oGu9CEiMlOcKfIhbKO9SyrpSZNbsxMKQ6_G-qB8a7W030NGedzIhVPq88bRp2GI3DRDRa1x-JoyNMWbZs4PJ3wXlrNb8XeM0FGTTtJatOTeQ6SIGDw99JJ3lEXTzCgI04oqbC9dpg1_E52y2yAQXBXB8eNmQoUylcNIjA.j10pgXXrQOR84NbI.5eb-X3QHCvyQ2feu3LDsS5BKX1HouCRGKteJsiUj388K-V8hZVmDNM2f2j16DWUAkxgZWFJd0subM40aolKbHwcJMdMy--iA6fT5IjSGEQ9KAyI3ca2AM7cm_TEvOYCc8cdYon7mnwH56Uggw7lzaPehQQ0i4tmXL1H-xM9UndMIevcp3PNqj8zexl6cONe-Dbv3xr2JkxTm5pGqbsLugyusw0jTexBd6d6rnw9UXnJ0wiEWdqwhDlqqB9IT7wrKdhFml56ByoceTGqofq5NTk-0PeORr5nAHQwAtdN8pz48S68NyYqWbSdLy0siXpzELV142hceXYSC9CGRQPm5qI7EajACpAJZLaMgtwWRefu426NDGQ.0qQPQKPkSa8TZfXGCPMUGw"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12",
+        "jwk": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "JsTMX0SL0TG4C7NU1sZc7VjBIB3HzEFc3qHc767bK8s",
+          "y": "fGh6wwWguiyfjg3cPekwq4unLOd0zWqISQV-f3i5hL0"
+        }
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wMw",
+        "eci": "05",
+        "paymentId": "pay_test_reject_03_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Header embeds a jwk public key object (a throwaway attacker public key). The facilitator must not use a key that the header supplies. The JWE itself is encrypted to the facilitator key and decrypts."
+    },
+    {
+      "id": "reject-x5u-header",
+      "specRef": "Section 6.2 L246; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_04_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiIsIng1dSI6Imh0dHBzOi8vYXR0YWNrZXIuZXhhbXBsZS9jZXJ0LnBlbSJ9.pxr1v70ErYaUA9fu4qUzOmbinRsyqGT2HABvj3iQnWagyEYQgRYjPCoYRDmEVomuG6f9Zt993qyrDr4mGeqraMtmJFuJ5T6f0wbCABVcaiFiDnwRzwqdh-lW-zJXJbiMC4ifSBWu_gtzo9r1Da6A--Q7j7TmPm1JjRnC2ptvyuZ2vxTvApFE3ubwSA-J0B20xh9dTudoDPU1Xf3HnZDInksIoA7Z1MzdFwuSh2arUGhAvth3rJXoXmY_GkHYXqZeUs3Ung54tr0ggLJwls3J1P5YxbQEiVGCu6EWfWrEBl6MYdEI_UuiGpT9WRyUeTWcb261IDRDH-W57lMCedQpzQ.70RZ30_GzCMsQQa5.2wvzIoDnoQpwV9GQ25V53nnFODNH3VkUxfJTEcU7VX6BX2YxHqcNrTGMDFXNUOeAYNDNPJL7MDvHDao5b9nl6S3Mo1Lbdk6GX03QO67PcAHMn_esYap8FIKyXbnK24T3qoHr2zY3WfFGUCkBUuEDzZTSZAuvixutf_OCFCCi61zrrU1UmbH_YXnbXw7hf84Gakr4uYVtkGu6qWNvJlOzcR3wEckAyxRsx4WFyO8mzSR_b9poFP9Wl8_uUNdfk-h7EuLscsP4Y-CIL-7iA-4Gxnu9PScWXcxlA41ohw-M6vUn7TaPf4kGkF7-IoNKeyiFZLtZ0XzbAhSWzUyagsCRSKsfxMqyYMk1x1jhJVCz4eNZaDvbWw.2kuFhkK_pbqidLfEwBp4SA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12",
+        "x5u": "https://attacker.example/cert.pem"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wNA",
+        "eci": "05",
+        "paymentId": "pay_test_reject_04_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Header carries x5u pointing at an attacker certificate URL. Header-supplied URLs are forbidden. The JWE itself decrypts with the facilitator key."
+    },
+    {
+      "id": "reject-wrong-kid",
+      "specRef": "Section 5 L214; Section 7.1 L343",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_05_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC11bmtub3duLWtleS0yMDI2LTEyIn0.IMancp-6TWTZMXHLdkRkCy2sEDrlvRjkAEXzydBqIuQ2gi3tOAT8wHa6pJEc6XyeIBj_JPhkiiopCvUFIOSO-GvcmTwLfQqAUrt5ocUrmcfvZl0ow9P-RU0ScwbKc9BDg5Q9ImMQPRYuAM6ZuBhjhMSpcnedgST7APy9J_7g0NTwagM1NjUMoO9od2PVX62AuT6uQvSFGITarG92KaOjZ2mT9GKXzPLp5nmzC6vSARTufvP5e0SooNZEfMjF8yyYCmqxBG59iKJuWfJ5fZy1DJcifGfIN6TXElJSleo_sOEkcu2SJmIdQXY_9tcOVTnFl3v-q_Vp5Prq1npqSp5YjQ.jQzPpWXmzbdqZVlJ.2DaOKd95fKOPjkon6cIwxHAxFijytOZWISP8ZfGpJietu1pZ39zYMSMWuvsaJ7lgheVdb4FC-BcKvUYVSoCdeVScv1O7YFQmwVTvkjaYlHwL_wvKfRC2SjxGSdjJ936ICiHZng4Mge3LjDU0mI23l7cEDBMkYo_XyM9uGuINXWey70tk8bHjRTxwcRCqSMRS4k8apF1_JzdUrteEke9SSxYARA1KoBaTnJxLnBgKPJ6Vl0X_sU3xNkL18X9ilmYfOHbnLtQl-lcSB-yRzqKWkVGBOxyEyc9eO_NaAo6NHMxAHGkZJ9feE-RcPK3IZPGx7xiBA-LeJdJXTyzJf6dfplHdg6j3xQNeXquXf5LbQQWBmR_i8g.rsgRHUOfl0RMHBiNnxzEuA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-unknown-key-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wNQ",
+        "eci": "05",
+        "paymentId": "pay_test_reject_05_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_key_unavailable",
+      "reason": "Header kid is test-unknown-key-2026-12, which the facilitator does not hold. Check 5 fails before any check 6 condition. The content is encrypted with the RSA key so a verifier that ignores kid can still decrypt it."
+    },
+    {
+      "id": "reject-alg-mismatch",
+      "specRef": "Section 6.2 L242; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_06_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUCIsImVuYyI6IkEyNTZHQ00iLCJraWQiOiJ0ZXN0LXJzYS1vYWVwLTI1Ni0yMDI2LTEyIn0.QT5r3oleMxEBUa9xPTVMke4vC1YN3pXNLNx-0Z6zxdRYZAwrM8gRCiMkUDu1R9U2BJQolLs7tRpxnBu5ygxKlPic2wP6-btJDI9SdiPUsEk43iy0AH6TnADtK-Y_z4LPcqAYZ8FIMWs5JM-rndxcZCOpVDAYjcbrQ1DH9d5I1SR8gwIHRLOhNwQitzapdgLe4HVG6wkkk14y2wnrUabfzh09l3QaZ4lb5_txsv3Ns-oILv3-f7lx7DC9Cl4CUWGY06CCk1ZBS777VZcIgETlGg-_QB7okOEDIEaGLFyFXY3ACKpqX5JvyreQWLSrJsZ2xTjXgts-vQd0Igvu6wDJZg.zkGerJ7NeY0--xNf.phJVoTYAS-zgt82Q2fX5-W-KIjkDLqh7bShRV4ga6r_lWxaciexK5x-RUJOMajApeIwWwqazHMSr6qWAbrwg_QWxAF8YXpOpq2n2CaOrzbhJa9lqzmO4ihldD2-xf_4miTJ63mfTtdb9UCPn98m23EC-0OOafR6k7RXx7LF8JlIc-GQgyFIbwUoLVa3fX7PlcMpWvZudzUsnnl3C1XqAW4dn4chLb_6lsANfMbgDEazqNN8-EL33E60BZRrLE6Pey7wF8swxzDIvcQt13U6cnAYktedOZ4K2lDxojLLK56qN4Z7DUGHutHlBAvtu4ztOi9Ist-QKrmAYmjbkuOPiD8mf9fw2-IcEqWN9HcKBdAoZoRKC1w.6ouhlnGMglu8ZJRywFGESA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wNg",
+        "eci": "05",
+        "paymentId": "pay_test_reject_06_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "kid is test-rsa-oaep-256-2026-12 (key alg RSA-OAEP-256) but the header alg is RSA-OAEP (SHA-1 OAEP), and the CEK was wrapped with RSA-OAEP SHA-1. The JWE decrypts, but alg differs from the key alg."
+    },
+    {
+      "id": "reject-wrong-enc",
+      "specRef": "Section 6.2 L243; Section 7.1 L345",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_07_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMTI4R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.s2OJjJnpXO80K4yEJ6Jct4W7oL_WzSLaixD4IO6PTZtn0SCQANOs3u1EJYyVdmpM7jT69DCIWFsOgYRo-gwyMyodZdr63k1OQznCN6X4RWpCc_lOTLp1wPpWsi7qsRo5YuA2O5AT5R55nt0JNYx_asWpMplwWENu8--zVmtQ5uqIiTyUZDHXJKVZaqI2bmel_2Ljk2bEbStXVXbxdCe1iDo38xaaF9zmh2dxfupwa0wEZfgW70FrhsG_0TuiOerNiVGgZnl8f-DMHeg9azLlA_t18gLhNIHJNgIp2cbwlwNIarMxo4728VyfPiMZWNisz2l9XnF0rO79o3e8O3F0gQ.k7tRmK-dHTOQMX3K._WKBZN9BTlsNVFTZT98k1P5PAlbtCozD6Lil_8kam3i2lx_SnaJMdIcpSQ44PjqTu4i64elZ5zT5aYC5yeRza3tHQvISLnDs--jC_erUT5dzu7bQmUpqhwScS1kneruKYa3M8Jmm6Y5EKl7j9NdRa-4GpWI9jbA7RCCyBxNtf1EArwPeAzKZMLohG8Vrtf6PkNrUYgFAEYTqEMGaO-W94goRsx-ClAEWeKqocYVjJ1yzhV_By7ZoUdSMHRQbUVQq2T6Zck8ju3BFREpnO__gjGMPkh3fRfOJucUNbuH5usjobJjxeqKwRvxnfF_JKBQ1B76dpS9TMuULHvxaUG8r17QgD7xAUKr3eOv3eHdk-phmURbIBg.J-Wu-nVrVhTwR9bpgoEU9A"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A128GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wNw",
+        "eci": "05",
+        "paymentId": "pay_test_reject_07_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Header enc is A128GCM (128-bit CEK). The JWE decrypts, but enc is not A256GCM, and RSA-OAEP-256 does not specify content encryption."
+    },
+    {
+      "id": "reject-expired-exp",
+      "specRef": "Section 7.1 L349",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_08_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.dCpVFMUGOFlsii2GUKdBT7KiX0FZPyammYOYa5xvWLMBXffrPZLZTReSUCqdJtHeU7t69-cNNjfqRgdh8fe3fxBow-Btr2EXnzG_efiL_UgoKWC5io0BY5hqUJuykW0WU7ijRL2yEFU24rxBZ-ypuNEZPGS0f91woEuJTeC-SYi0sPD1wcbrJVPh4mSTRpTEvO1XKDOjgbFZPeIWh0098pdi3At7ouXgVZ5FKa1ExPhC40lm6TZ2SBTApMy80ikc9kHh48JSV9Yok7F9srcSLmN2w17oHk7ycvJhvti8kPUL8w4UTlpCP9GWu5Dl2AkxhtCpDfBsuJtt6nAl0BhHMg.-G3ALFC1ohuhNFL_.T2gd-9rJcul9jUImM_BQIaT8dnp0tsp_R0xXgJcvRchajXNYmR0UUQjkBMyb4Xl0eSFBSg3q8uHuap-LskjmzMorC67SdzHbNWv9PkYG47eJYq70BceF87EbEzslUcJgCA4NUunXiMWO4Mdiy6TgNYC3bsVNBp9domBAit496cp5macrHJ_2r046wmlUsx3JTOXa6NqlxXPaX8GkERJ4MzZ4h7TZoyjVIhXmwnuNhGIbwGWiyXEU7_0WTlef0lTvEAWQ5QgrOvNi6PrXtC4E5wbVze0hJAH887vHhRZoJytnK1wyKNNTAA5ro-C_yUFNY6g1x0lCB-1qTK14bZbtAEonuUk6YeOa7zbr-Bxe8xoWJkFlqQ.XKDp_F97S9qhSbHE11GXGw"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wOA",
+        "eci": "05",
+        "paymentId": "pay_test_reject_08_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796903880
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Plaintext exp = evaluationTime - 120, which is 120 s in the past, outside the 60 s clock skew allowance."
+    },
+    {
+      "id": "reject-exp-exceeds-max-timeout",
+      "specRef": "Section 6.2 L285; Section 7.1 L349",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_09_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.fEGtwxc_On2AQVzmFXJBEl42VR54zMpvwgr2b1qoq-mLUWSV6yFhGELog33GALj5WO2fwJo_rbhIfYzlSwc055-W8qcoBYu7P203OCjZgDV_aEguXsMAQ8-EqAn9A9btN6CriDJZiiFkHNAl1Ei-RYpKfWIUJzmikv2b9W6rRUIMU295IDWQQzfYGOxVtwSNhUMH1M6E5rkUmeXPgN1_R8PQZe0TAONRb3Bztv1UO4POFjOG-uXO1xw0jOBSZz_jrVFZVDDDBc4mS3s9KqLhk5r6V4DCqEnCYV8WwZIEFBELPRd5X_1w9HICjXRT427XHyyHAPmeJIdAEUTwYRAv_A.Qzms_TcPK0bB_F2g.52spb_maLkRZYgArSuN3xYcQXr3h6gK8aA378-2KxuQSom7D-oq7RCtQgxOUXYzafaGQuUqseZ4MUCK8dOELOT77lIJmBsjdWnZcJHdFWy8xR4Io2cmJOgBXkwY2vad4QtapPMvEObZNTQ_N5zbX6NBiERQU4ArFl2Kk7gZBKY6YMHu9rz8LrAFmmbGW5WJjGKxBBrSs8RThJ1S8ydgYRaVTm70SdwGoRgev3zQDhokAg4hBs52SgxSWcT4bKewby2MFNPgm5PqGjYkdV60isXV-HDHfjORNBocvNNxgu4Ys6dCEEjtv3vvZAYUyk0v_ChU5YFAOI_XXKZyta8d4so9Y18MJAX9KDSFWbEVdwG2NZ7wbng.UJbXhnosiiRbzwHCrbzujA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0wOQ",
+        "eci": "05",
+        "paymentId": "pay_test_reject_09_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904420
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Plaintext exp = evaluationTime + maxTimeoutSeconds + 120 (ET + 420), 120 s beyond the limit, outside the 60 s skew allowance."
+    },
+    {
+      "id": "reject-requirements-hash-mismatch",
+      "specRef": "Section 6.2 L279-L283; Section 7.1 L348",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_10_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.K0rmpuPc-ogTKZ7llEqOxeX83EAuv-XzL02gpS0_eOhj9jG5p56koT5VK8ldHFJZcif98Zr6vSotX3AI1u3hrzAN2tE4zFE1isnKV36wntkcxZXnQJ7Y5L5qL6-76clIBqkIcMl_j2AXLDz1swl8Zb3QaXf_fMK1_Px8XhFzHzeKBpH36CslfXs-N44aoq5yS2a6DqUa7DnA4BEYaRR1TR_bkHP6u0hYYvXu1DYTKMwEPM49e7QMQleDw9mAC1yTPEFcOqmhExafiXi65fFKy4jLcT-2869f-prvfXbjXkrrF1H3cttJp_7ur337tbo05LdpTtSoxF9Wx9ey6E55jg.ooWA0Ka21lKdbdCP.xi75ii2MSU9RSeNCAU6JYL5CKRkjCOtxYeO6t9cO6iewaCHwyz27MKXNJN_XpmCOmWU2RaZR_4hnVVWAHDTr5M_ZTmt0jMLkV0pBkrHMy6F2dHK_CY6UINJqQNWX9YpFFq5yJhWQHHO2hNkOEcfn-AGt5hgXT8eDKsEM9KPA9_xV1OLHs6iq_7I_QoIINiwniIS8b1HHWWsfjtNFHtos1zvjV95RbLoKCIAHqp2lwcYlJaZw9FQel8F7M9XrlC0xkUkvHIVoPqScgHJhd_m4nVfvXBM0kcidO2657nh5nP4UfeaGjzoIYchXZClOrTpuB-Eioo-iHBSsnEhGxFz-gMjRkrQhVDrbPB8dJ7N6i7H77b1jbg.DbiSveq5xZPXm7T8F-sXFA"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0xMA",
+        "eci": "05",
+        "paymentId": "pay_test_reject_10_0000000000",
+        "requirementsHash": "hsL3Ui6OxzqdOhu85Sskj_nr5WY_S7XIxlZURA0O5sg",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Plaintext requirementsHash was computed over paymentRequirements with amount 100, but the requirements the resource server sent have amount 250."
+    },
+    {
+      "id": "reject-payment-id-mismatch",
+      "specRef": "Section 6.2 L259; Section 7.1 L347",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_11_other_id",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.YJkJYdcFRr2kY2xjAeTWApu5Q39IRNwpfc4CLs1w7hI-6wOMN9IvLGdjnlzA2BaiFrvBUwYMSNSUV3EPyDAPFFk031T4zRu1AMK4-UHXVFQ90fTcksSoPb7Ym96eqCcmZxi7IPx_mOH-CNnGi7-kM5z7J6VjuV7SOsIyG3VhRATMPPfGmA933KmmafCVIg7p3cg8HFKBL_PUFCYHDPqPqWhw1uCGeKcpnqC7MhDE_7vCV529dGzOffq8TwGtN4Bmy1k1j9WTy1dBD-4UxAZzEkYGVOErtbD7TcV9GW-IAmbEAXyTVWsNFEHtDM-suPBPbtm-9waeGfA8zAkLF_pudg.pZDfO-FI32kajifD.nIVfFW9uTgl2WFv0Fai9flrjHob6ulpttJe1MxxABE3yWnkMoZQtfNJfTBooxyAWSCWKhn-utmZI04R_KrhY5nXItyvYeKvZSqueJ6aNNPJNuU4ujTOlgEMaVEUVL1yvOmpluouT8y0NIQdYY6glhTc6dts1XTEkLx5_8jvGtfUmsskt6RY3zaBtD7lq8FyNTSyWhMHG__vxD9R6KJOKaPWRQQjk-lQ4fT5T9NDLF355h_nqcbouJTS6rP0fVWgwYHuhThSjLzS7ReRdSny5WzIWOMo9C1kHrc9RmXYl0bbCF8_INvEztpJ9oRwsMpjdC8_xXatuEdsqvkGPKNDXmt75blwvlaEpdXxRlZ7VhCFp87PIsg.6idAK0EEgAOytyAy3KO_QQ"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0xMQ",
+        "eci": "05",
+        "paymentId": "pay_test_reject_11_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "Plaintext paymentId differs from payload.paymentId (payload carries pay_test_reject_11_other_id). Both are individually well-formed per Section 6.1."
+    },
+    {
+      "id": "reject-disallowed-proof-type",
+      "specRef": "Section 4.3 L180; Section 6.2 L253; Section 7.1 L346",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_12_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.Ta9NPp05lol5_oUlXuzIvghIaETBQC66-qkOtgVjxnnIJJbKAzR4Pbq_iTGScvqGmaoxAt99J5j8cYSvchWZz1WIXAK8j9cw0kVU1CUx34j0VvWpHdQAKjoe91ODBACv8yLGWCYsyQNVaD_1lYt6NNxyD8gcfGsq0G7_zyqbQoI4TqeZjxF-tqzDTo-JptQM8X4IXvA1YEQWV-f36_gMCSHU1VFzmQ-stP_xShG3rBqdfocAIpOzwWyKUh5NbXB6Hx-hbZQU3iaTTZY1kJMm43BpqQZfDgg1oScqls60hGq1K8DThdf_nxV4tboHWtveOfEFigB96GB_ZdPXeYqFzg.TSHdnPUdQ1TDoWMD.z2Cat1hmbMPf7-fR4wbximUUaWHuyni2DOqekMsGBLe7_iWJRmDSbTuRrD1d8ETZtBFo_PFTsX7ORG_cALTy1G_RKIAse6xQYDe9aHMWpNlLYJQLNpY8VJJ7QA37TUVg7XNe9WV8083Zncr_lhoB3NzcdqnyIk7TUbH_puybYAy3XNjY6sOEIeNYV1f56Jvp7rhUzZOzeCq4Z1GOd7_0XATUNn-APz0KwJAKvAzCA9IzGkQYkseN7DQ3b91NVyoAHLfLZ7sykiTf7qUL3_5UXBovLLALH-JHCYoLoZM.0ju-fg3G385A7QZGJlmv1A"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cvv",
+        "cvv": "123",
+        "paymentId": "pay_test_reject_12_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      },
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "paymentRequirements.extra.proofTypes is [cryptogram] but the plaintext proofType is cvv. The requirementsHash is correct so only the proofType rule fails."
+    },
+    {
+      "id": "reject-tampered-auth-tag",
+      "specRef": "Section 7.1 L346",
+      "evaluationTime": 1796904000,
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "250",
+        "asset": "USD",
+        "payTo": "test_merchant_0001",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "test-rsa-oaep-256-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "payload": {
+        "paymentId": "pay_test_reject_13_0000000000",
+        "encryptedCard": "eyJhbGciOiJSU0EtT0FFUC0yNTYiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoidGVzdC1yc2Etb2FlcC0yNTYtMjAyNi0xMiJ9.jooMcM13W3TH0ULoPUb1Rj7-iq2dqngQa40YAB5tSnYq75AjsrYI6dtjefIpF6-cMmK090e6zl5Oc6uPaINxmQMU3CGOO8C2RuXEKTt6XXHf0fEEIyB1jYcrISK1gCaFwNGGRwWIy4K7ur76U6DjkXnVvWCluQwwuPlQSf9KqD4mrH8w6sI9ZgZFg2G5S1h8mX8CjbpguYz1fPQoMoRrbcMRw87KUBAwIbKJ0MlY6cTzuSJj2HU97uyvc8DQersp6iMX7vLi8Edq-tR653txhIeOwWHmzPUFu5VPJHKgTBPI0hftd8ZgqCHIKKAUug1NfPrXqzmJnyi6IbkwMOZRcQ.LaICPcZnhosNGDnz.zoOV9oATa_zQeG6wbyLJZzl1YoYPESifML3P_DUlJuqcDVgjJ_w6pEF4bmZOHKTavDSmzzXdPhj6FxqC10q_174U42Klcm0KCkzBxufII4v2aX9z0Lfdt1hsMr2dKKrcGLeftlfO01T9KPhiU6WXNwBeeSekiFRTKipNkI-itrEP5hw8LUH4IBSKIVh2LAKycr5qY2H_dZRuXBrfXRpl42TrgKb5a0AsbVyZmAr6JItLbl3rUSXllB1DZOPNnuNCgFPI5E1CMumJhovWG8Tg02jKdiZcbIcEKt39jOp1pscBLOII5w-CXkaa4g5BelEBLkprTmbn7NSnpFtODWab_6lJNe6CF2MhwfFInpQQwzDNuWo7MA.zlfmwI7sM7IXU252s5mPKQ"
+      },
+      "expectedProtectedHeader": {
+        "alg": "RSA-OAEP-256",
+        "enc": "A256GCM",
+        "kid": "test-rsa-oaep-256-2026-12"
+      },
+      "expectedPlaintext": null,
+      "expectedOutcome": "reject",
+      "expectedError": "card_credential_invalid",
+      "reason": "The first byte of the GCM authentication tag was XORed with 0x01, so AES-GCM decryption fails. originalPlaintextBeforeTamper is the original plaintext before tampering, for reference only; expectedPlaintext is null because authentication fails.",
+      "originalPlaintextBeforeTamper": {
+        "pan": "4242424242424242",
+        "expiryMonth": "12",
+        "expiryYear": "2029",
+        "proofType": "cryptogram",
+        "cryptogram": "dGVzdC1jcnlwdG9ncmFtLXJlamVjdC0xMw",
+        "eci": "05",
+        "paymentId": "pay_test_reject_13_0000000000",
+        "requirementsHash": "EcFr9nKH6DlzK5UPSqJroAT-RXWmD46FvvJsny4iNTo",
+        "exp": 1796904300
+      }
+    }
+  ]
+}

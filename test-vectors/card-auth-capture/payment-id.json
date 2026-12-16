@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "spec": {
+    "document": "specs/schemes/auth-capture/scheme_auth_capture_card.md",
+    "version": "0.4.0",
+    "commit": "2d828f12cd71854ffd7f5619ab2351712039f294"
+  },
+  "description": "Valid and invalid paymentId test vectors per Section 6.1.",
+  "rule": {
+    "specRef": "Section 6.1 L222",
+    "pattern": "^[A-Za-z0-9_-]{16,128}$",
+    "minLength": 16,
+    "maxLength": 128
+  },
+  "vectors": [
+    {
+      "id": "valid-spec-example",
+      "value": "pay_7d5d747be160e280504c099d984bcfe0",
+      "valid": true,
+      "specRef": "Section 6.1 L222; example at L235",
+      "reason": "Spec example, 36 chars."
+    },
+    {
+      "id": "valid-min-length-16",
+      "value": "aaaaaaaaaaaaaaaa",
+      "valid": true,
+      "specRef": "Section 6.1 L222",
+      "reason": "Exactly 16 chars (minimum)."
+    },
+    {
+      "id": "valid-max-length-128",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "valid": true,
+      "specRef": "Section 6.1 L222",
+      "reason": "Exactly 128 chars (maximum)."
+    },
+    {
+      "id": "valid-all-classes",
+      "value": "AZaz09-_AZaz09-_",
+      "valid": true,
+      "specRef": "Section 6.1 L222",
+      "reason": "Uses every allowed class: A-Z, a-z, 0-9, hyphen, underscore."
+    },
+    {
+      "id": "valid-only-hyphen-underscore",
+      "value": "-_-_-_-_-_-_-_-_",
+      "valid": true,
+      "specRef": "Section 6.1 L222",
+      "reason": "16 chars of only hyphen and underscore; valid per the literal grammar."
+    },
+    {
+      "id": "valid-uuid-v4",
+      "value": "3f2b8c1e-7a4d-4e9b-8c2a-5d6e7f8a9b0c",
+      "valid": true,
+      "specRef": "Section 6.1 L222",
+      "reason": "UUIDv4 format, 36 chars with hyphens."
+    },
+    {
+      "id": "invalid-empty",
+      "value": "",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Empty string, 0 chars."
+    },
+    {
+      "id": "invalid-15-chars",
+      "value": "aaaaaaaaaaaaaaa",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "15 chars, one below minimum."
+    },
+    {
+      "id": "invalid-129-chars",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "129 chars, one above maximum."
+    },
+    {
+      "id": "invalid-space",
+      "value": "pay_7d5d747be160 e280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a space."
+    },
+    {
+      "id": "invalid-dot",
+      "value": "pay_7d5d747be160.e280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a dot."
+    },
+    {
+      "id": "invalid-colon",
+      "value": "pay_7d5d747be160:e280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a colon."
+    },
+    {
+      "id": "invalid-slash",
+      "value": "pay_7d5d747be160/e280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a slash."
+    },
+    {
+      "id": "invalid-plus",
+      "value": "pay_7d5d747be160+e280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a plus."
+    },
+    {
+      "id": "invalid-equals",
+      "value": "pay_7d5d747be160e280504c==",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains equals (base64 padding)."
+    },
+    {
+      "id": "invalid-non-ascii",
+      "value": "pay_café_1234567890",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains non-ASCII letter U+00E9."
+    },
+    {
+      "id": "invalid-newline",
+      "value": "pay_7d5d747be160\ne280504c",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Contains a newline; implementations using $ without end-of-string anchoring may wrongly accept a trailing newline."
+    },
+    {
+      "id": "invalid-trailing-newline",
+      "value": "pay_7d5d747be160e280504c\n",
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "Trailing newline; must be rejected (use \\Z or fullmatch)."
+    },
+    {
+      "id": "invalid-integer",
+      "value": 1234567890123456,
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "JSON number, not a string."
+    },
+    {
+      "id": "invalid-null",
+      "value": null,
+      "valid": false,
+      "specRef": "Section 6.1 L222",
+      "reason": "JSON null, not a string."
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0",
+  "spec": {
+    "document": "specs/schemes/auth-capture/scheme_auth_capture_card.md",
+    "version": "0.4.0",
+    "commit": "2d828f12cd71854ffd7f5619ab2351712039f294"
+  },
+  "description": "RFC 8785 JCS and SHA-256 requirementsHash test vectors for PaymentRequirements objects.",
+  "vectors": [
+    {
+      "id": "spec-example-visa",
+      "description": "Exact PaymentRequirements example from the spec; hash MUST equal the requirementsHash shown at L274.",
+      "specRef": "Section 4.2 L155-L171; Section 6.2 L274, L279-L283",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "100",
+        "asset": "USD",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"paymentFlow\":\"escrow\",\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "Inpm0Gj1MbXwA9ZX7ipMJ71BE8ny-L1p2khNBAtP1m0"
+    },
+    {
+      "id": "key-ordering-reversed",
+      "description": "Members of the top-level object and of extra are serialized in reverse lexicographic order; JCS MUST sort keys, so the hash equals that of the same object in sorted order.",
+      "specRef": "Section 4.2 L132-L152 (captureDeadline L149); Section 6.2 L279-L283",
+      "paymentRequirements": {
+        "extra": {
+          "proofTypes": [
+            "cryptogram"
+          ],
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "facilitator": "https://facilitator.example",
+          "captureDeadline": 1796907900,
+          "assetTransferMethod": "encrypted-card",
+          "paymentFlow": "escrow"
+        },
+        "maxTimeoutSeconds": 300,
+        "payTo": "merchant_1Nxyz",
+        "asset": "USD",
+        "amount": "100",
+        "network": "card:visa",
+        "scheme": "auth-capture"
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"captureDeadline\":1796907900,\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"paymentFlow\":\"escrow\",\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "dDQfd7gdYnzGJkj_GGFk5Fx91JvkGkl1OB3OY1FM8L4"
+    },
+    {
+      "id": "omitted-asset-transfer-method",
+      "description": "Optional extra.assetTransferMethod is omitted (default encrypted-card applies at the client, L147). The hash is over the object exactly as sent, with no default inserted.",
+      "specRef": "Section 4.2 L147; Section 6.2 L279",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "100",
+        "asset": "USD",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ]
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"paymentFlow\":\"escrow\",\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "lU71aYjx-ZEVTmKK3Aa3evdLNF3FXofF7_8VzwNQW3c"
+    },
+    {
+      "id": "token-reference-example",
+      "description": "token-reference requirements with tokenProvider, merchantReference and captureDeadline.",
+      "specRef": "Section 4.4 L182-L188; Section 4.2 L149",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:mastercard",
+        "amount": "2500",
+        "asset": "EUR",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "token-reference",
+          "facilitator": "https://facilitator.example",
+          "tokenProvider": "tokenprovider_example",
+          "merchantReference": "mref_9f3a21",
+          "captureDeadline": 1796907900
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"2500\",\"asset\":\"EUR\",\"extra\":{\"assetTransferMethod\":\"token-reference\",\"captureDeadline\":1796907900,\"facilitator\":\"https://facilitator.example\",\"merchantReference\":\"mref_9f3a21\",\"paymentFlow\":\"escrow\",\"tokenProvider\":\"tokenprovider_example\"},\"maxTimeoutSeconds\":300,\"network\":\"card:mastercard\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "nskKtFrUEFn1BVHI_DhrfTar-tkoPCqXKc6fstWjx9Y"
+    },
+    {
+      "id": "unicode-utf8-and-utf16-key-order",
+      "description": "Non-ASCII strings plus extra.metadata keys that order differently by UTF-16 code unit (RFC 8785: U+1F4B3 as D83D DCB3 sorts before U+E000) than by UTF-8 bytes or code point.",
+      "specRef": "Section 6.2 L279-L283; RFC 8785 Section 3.2.3",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "100",
+        "asset": "USD",
+        "payTo": "merchant_café_€",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ],
+          "metadata": {
+            "\ue000": "private-use BMP U+E000",
+            "💳": "U+1F4B3 credit card emoji (UTF-16 D83D DCB3)",
+            "z": "ascii z",
+            "é": "U+00E9",
+            "€": "euro U+20AC",
+            "あ": "hiragana U+3042",
+            "a": "ascii a"
+          },
+          "note": "Café €12 日本語 💳"
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"metadata\":{\"a\":\"ascii a\",\"z\":\"ascii z\",\"é\":\"U+00E9\",\"€\":\"euro U+20AC\",\"あ\":\"hiragana U+3042\",\"💳\":\"U+1F4B3 credit card emoji (UTF-16 D83D DCB3)\",\"\ue000\":\"private-use BMP U+E000\"},\"note\":\"Café €12 日本語 💳\",\"paymentFlow\":\"escrow\",\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_café_€\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "hjkakzS-esp4jhSMqH2wt7GHd5Z9f932BPa3ZQPsdI8"
+    },
+    {
+      "id": "number-formatting-jpy",
+      "description": "JPY zero-decimal amount with numeric edge cases in extra.pricingContext exercising ES6 number serialization (1e-7, 1e+21, 0.5, negative integers).",
+      "specRef": "Section 4.2 L138-L139, L149; RFC 8785 Section 3.2.2.3",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "1000",
+        "asset": "JPY",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 900,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ],
+          "captureDeadline": 1796908500,
+          "pricingContext": {
+            "zero": 0,
+            "hundred": 100,
+            "million": 1000000,
+            "half": 0.5,
+            "tiny": 1e-07,
+            "huge": 1e+21,
+            "negative": -42,
+            "fraction": 1.5
+          }
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"1000\",\"asset\":\"JPY\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"captureDeadline\":1796908500,\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"paymentFlow\":\"escrow\",\"pricingContext\":{\"fraction\":1.5,\"half\":0.5,\"huge\":1e+21,\"hundred\":100,\"million\":1000000,\"negative\":-42,\"tiny\":1e-7,\"zero\":0},\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":900,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "LghTdv_OVA2skzvoo3bIYUeWXzcVYB6-PCdkxR0RpX4"
+    },
+    {
+      "id": "nested-extra-and-array-order",
+      "description": "Recursively unsorted nested objects and arrays: object keys are sorted at every depth, array element order is preserved.",
+      "specRef": "Section 4.3 L173-L180; Section 6.2 L279-L283",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "100",
+        "asset": "USD",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12-b",
+            "key-2026-12-a"
+          ],
+          "proofTypes": [
+            "cvv",
+            "cryptogram"
+          ],
+          "policy": {
+            "z": {
+              "y": [
+                {
+                  "b": 2,
+                  "a": 1
+                },
+                {
+                  "d": 4,
+                  "c": 3
+                }
+              ],
+              "x": {
+                "nested": {
+                  "two": 2,
+                  "one": 1
+                }
+              }
+            },
+            "a": {
+              "m": [
+                3,
+                1,
+                2
+              ],
+              "b": true,
+              "c": null
+            }
+          }
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12-b\",\"key-2026-12-a\"],\"paymentFlow\":\"escrow\",\"policy\":{\"a\":{\"b\":true,\"c\":null,\"m\":[3,1,2]},\"z\":{\"x\":{\"nested\":{\"one\":1,\"two\":2}},\"y\":[{\"a\":1,\"b\":2},{\"c\":3,\"d\":4}]}},\"proofTypes\":[\"cvv\",\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "B7q3ZmNARRAeaYDwAXdDg9wBwayaggUV2NQoZ0zwAJc"
+    },
+    {
+      "id": "escape-characters",
+      "description": "String escapes per RFC 8785 Section 3.2.2.2: short escapes for quote, backslash, b, f, n, r, t; lowercase-hex \\u00XX for other control characters; forward slash is NOT escaped.",
+      "specRef": "Section 6.2 L279-L283; RFC 8785 Section 3.2.2.2",
+      "paymentRequirements": {
+        "scheme": "auth-capture",
+        "network": "card:visa",
+        "amount": "100",
+        "asset": "USD",
+        "payTo": "merchant_1Nxyz",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "paymentFlow": "escrow",
+          "assetTransferMethod": "encrypted-card",
+          "facilitator": "https://facilitator.example",
+          "keyIds": [
+            "key-2026-12"
+          ],
+          "proofTypes": [
+            "cryptogram"
+          ],
+          "description": "quote\" backslash\\ bs\b ff\f nl\n cr\r tab\t vt\u000b nul\u0000 us\u001f url=https://a.example/b/c"
+        }
+      },
+      "jcsCanonical": "{\"amount\":\"100\",\"asset\":\"USD\",\"extra\":{\"assetTransferMethod\":\"encrypted-card\",\"description\":\"quote\\\" backslash\\\\ bs\\b ff\\f nl\\n cr\\r tab\\t vt\\u000b nul\\u0000 us\\u001f url=https://a.example/b/c\",\"facilitator\":\"https://facilitator.example\",\"keyIds\":[\"key-2026-12\"],\"paymentFlow\":\"escrow\",\"proofTypes\":[\"cryptogram\"]},\"maxTimeoutSeconds\":300,\"network\":\"card:visa\",\"payTo\":\"merchant_1Nxyz\",\"scheme\":\"auth-capture\"}",
+      "requirementsHash": "dBM_KbjeR9xwmvrJ8BExpR3D3w8HXlo-1FVpMnAFOPE"
+    }
+  ]
+}
